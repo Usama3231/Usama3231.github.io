@@ -962,3 +962,5 @@ a.c-value:hover { color: #c4b5fd; }
   }
   .nav-links a { display: block; width: 100%; }
 }
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#c4b5fd;font-weight:600;font-size:.9rem;margin-bottom:14px;padding:8px 0;}
+.back-link:hover{color:#fff}
