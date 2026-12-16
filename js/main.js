@@ -96,7 +96,7 @@
     sales: {
       title: 'Sales Data Analysis',
       tag: 'Exploratory Data Analysis',
-      image: 'images/project-sales.svg',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format&fit=crop',
       alt: 'Sales data analysis dashboard preview',
       desc: 'An exploratory data analysis project on a Superstore sales dataset. I cleaned the data, explored trends, and visualized key business metrics to uncover insights about sales, profit, regions, and product performance.',
       problem: 'Understand what drives sales and profit across categories, regions, and time.',
@@ -109,7 +109,7 @@
     credit: {
       title: 'Credit Scoring Model',
       tag: 'Machine Learning',
-      image: 'images/project-credit.svg',
+      image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80&auto=format&fit=crop',
       alt: 'Credit scoring model preview',
       desc: 'Built and compared classification models to predict creditworthiness using financial features. The project includes preprocessing, model comparison, and evaluation with practical metrics.',
       problem: 'Predict whether a loan applicant is creditworthy based on financial attributes.',
@@ -122,7 +122,7 @@
     disease: {
       title: 'Disease Prediction',
       tag: 'Machine Learning',
-      image: 'images/project-credit.svg',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80&auto=format&fit=crop',
       alt: 'Disease prediction model preview',
       desc: 'A classification project that predicts whether a breast tumor is malignant or benign using diagnostic measurements. Focused on model evaluation and reliable predictions.',
       problem: 'Classify tumors as malignant or benign from diagnostic features.',
@@ -135,7 +135,7 @@
     mnist: {
       title: 'Handwritten Character Recognition',
       tag: 'Deep Learning',
-      image: 'images/project-sales.svg',
+      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80&auto=format&fit=crop',
       alt: 'Handwritten digit recognition preview',
       desc: 'A convolutional neural network (CNN) that recognizes handwritten digits (0-9) from the MNIST dataset. Built and trained with PyTorch.',
       problem: 'Accurately classify handwritten digit images.',
