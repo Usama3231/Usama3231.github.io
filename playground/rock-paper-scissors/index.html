@@ -10,61 +10,68 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/style.css">
-  <style>
+    <style>
     html,body.game-page{height:100%;overflow:hidden;}
-    body.game-page{background:linear-gradient(160deg,#120f24 0%, #1a1638 45%, #2a1530 100%);}
     .page-main{height:100vh;overflow:hidden;display:flex;flex-direction:column;}
     .game-section{flex:1;display:flex;align-items:center;padding:84px 0 16px !important;overflow:hidden;}
     .game-section .container{width:min(100% - 24px, 860px);}
-    .game-page .bg-orb.orb-a{background:radial-gradient(circle at 30% 30%, rgba(255,92,138,0.24), transparent 68%);}
-    .game-page .bg-orb.orb-b{background:radial-gradient(circle at 30% 30%, rgba(124,58,237,0.25), transparent 70%);}
+    .site-footer{display:none !important;}
+    body.game-page{background:
+      radial-gradient(ellipse at top, rgba(239,68,68,0.16), transparent 42%),
+      radial-gradient(ellipse at bottom right, rgba(59,130,246,0.16), transparent 42%),
+      linear-gradient(160deg,#120a18 0%, #1c1022 45%, #16122a 100%);}
+    body.game-page .bg-grid{
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.03) 75%, transparent 75%, transparent);
+      background-size: 44px 44px; mask-image:none; opacity:.7;
+    }
+    .game-page .bg-orb.orb-a{background:radial-gradient(circle at 30% 30%, rgba(239,68,68,0.30), transparent 68%);}
+    .game-page .bg-orb.orb-b{background:radial-gradient(circle at 30% 30%, rgba(59,130,246,0.24), transparent 70%);}
     .tool-wrap{max-width:860px;margin:0 auto}
-    .tool-card{padding:0;overflow:hidden;border-color:rgba(255,122,168,0.28);box-shadow:0 0 0 1px rgba(255,122,168,0.16), 0 18px 40px rgba(0,0,0,0.28)}
+    .tool-card{padding:0;overflow:hidden;border-color:rgba(248,113,113,0.32);box-shadow:0 0 0 1px rgba(248,113,113,0.16), 0 0 40px rgba(239,68,68,0.06), 0 18px 40px rgba(0,0,0,0.32);background:rgba(28,16,36,0.76);}
     .game-hero{display:none;}
-
     .game-body{padding:16px}
-    .back-link{margin-bottom:8px;font-size:.82rem;padding:4px 0}
+    .back-link{margin-bottom:8px;font-size:.82rem;padding:4px 0;color:#fca5a5}
+    .back-link:hover{color:#fff1f2}
     .arena{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:10px}
-    .pick-box{padding:14px 10px;border-radius:16px;background:rgba(11,16,38,.55);border:1px solid rgba(124,58,237,.25);text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-    .pick-label{font-size:.74rem;color:#a8b3cf;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+    .pick-box{padding:14px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(32,18,44,.9),rgba(18,14,34,.9));border:1px solid rgba(248,113,113,.2);text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+    .pick-box:first-child{border-color:rgba(96,165,250,.25)}
+    .pick-box:last-child{border-color:rgba(248,113,113,.25)}
+    .pick-label{font-size:.74rem;color:#d6c7df;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
     .pick-emoji{font-size:3rem;line-height:1;margin-bottom:6px;display:inline-block;min-height:48px}
     .pick-name{font-weight:700;color:#fff;font-size:1rem;min-height:1.2em}
     .vs-wrap{display:flex;align-items:center;justify-content:center}
-    .vs{font-family:'Rajdhani','Sora',sans-serif;font-size:1.7rem;font-weight:700;color:#ff8fb0;letter-spacing:.08em}
-    .status-line{margin:0 0 14px;text-align:center;min-height:24px;color:#c4b5fd;font-weight:700;font-size:.95rem;letter-spacing:.02em}
+    .vs{font-family:'Rajdhani','Sora',sans-serif;font-size:1.7rem;font-weight:800;color:#fbbf24;letter-spacing:.08em;text-shadow:0 0 18px rgba(251,191,36,.25)}
+    .status-line{margin:0 0 10px;text-align:center;min-height:24px;color:#fcd34d;font-weight:800;font-size:.92rem;letter-spacing:.03em;text-transform:uppercase}
     .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-    .choice-btn{appearance:none;border:1px solid rgba(124,58,237,.35);background:rgba(26,22,56,.75);color:#f5f7ff;padding:12px 8px;border-radius:14px;cursor:pointer;transition:all .18s ease;font:inherit}
-    .choice-btn:hover{transform:translateY(-3px);border-color:rgba(255,122,168,.55);background:rgba(124,58,237,.2);box-shadow:0 10px 24px rgba(124,58,237,.18)}
+    .choice-btn{appearance:none;border:1px solid rgba(251,191,36,.25);background:linear-gradient(180deg,rgba(48,26,58,.95),rgba(30,18,42,.95));color:#fff7ed;padding:12px 8px;border-radius:14px;cursor:pointer;transition:all .18s ease;font:inherit;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+    .choice-btn:hover{transform:translateY(-3px);border-color:rgba(251,191,36,.65);background:rgba(120,53,15,.28);box-shadow:0 0 18px rgba(251,191,36,.12)}
     .choice-btn:active{transform:translateY(0)}
     .choice-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
     .choice-btn .em{display:block;font-size:2rem;margin-bottom:6px}
-    .choice-btn .tx{display:block;font-weight:700;font-size:.92rem}
-    .result-box{padding:12px;border-radius:14px;background:rgba(7,14,28,.55);border:1px solid rgba(124,58,237,.22);min-height:58px;text-align:center}
+    .choice-btn .tx{display:block;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+    .result-box{padding:12px;border-radius:14px;background:rgba(18,10,26,.6);border:1px solid rgba(251,191,36,.18);min-height:58px;text-align:center}
     .hint{font-size:1rem;font-weight:700;line-height:1.5}
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-    .stat{padding:10px 8px;border-radius:12px;background:rgba(11,16,38,.45);border:1px solid rgba(124,58,237,.2);text-align:center}
-    .stat .label{display:block;font-size:.68rem;color:#a8b3cf;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-    .stat .value{display:block;font-size:1.15rem;font-weight:800;color:#fff}
+    .stat{padding:10px 8px;border-radius:12px;background:rgba(20,12,30,.55);border:1px solid rgba(251,191,36,.16);text-align:center}
+    .stat .label{display:block;font-size:.66rem;color:#d6c7df;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+    .stat .value{display:block;font-size:1.1rem;font-weight:800;color:#fff}
     .win-card{padding:8px 4px;text-align:center}
     .win-card .big{font-size:2rem;line-height:1;margin-bottom:6px}
     .win-card .title{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:4px}
-    .win-card .sub{color:#d8ceea;font-size:.9rem}
+    .win-card .sub{color:#f3e8d7;font-size:.9rem}
     .actions{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-    .site-footer{display:none !important;}
-    /* decision / battle animations */
+    .actions .btn-outline{border-color:rgba(251,191,36,.35);color:#fde68a}
+    .actions .btn-outline:hover{background:rgba(251,191,36,.1)}
     .shaking{animation:shakeFist .35s ease-in-out infinite}
     .shake-left{transform-origin:bottom right}
     .shake-right{transform-origin:bottom left}
-    @keyframes shakeFist{
-      0%,100%{transform:rotate(0deg) translateY(0)}
-      25%{transform:rotate(-18deg) translateY(-8px)}
-      75%{transform:rotate(18deg) translateY(-4px)}
-    }
+    @keyframes shakeFist{0%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(-18deg) translateY(-8px)}75%{transform:rotate(18deg) translateY(-4px)}}
     .clash .pick-emoji{animation:clashPop .35s ease-out 1}
     @keyframes clashPop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
     .battle-scene{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;min-height:64px;position:relative}
     .battle-actor,.battle-target{font-size:2.6rem;line-height:1;display:inline-block}
-    .battle-effect{font-size:1rem;font-weight:800;color:#ffd6e3;min-width:72px;text-align:center;letter-spacing:.04em}
+    .battle-effect{font-size:1rem;font-weight:900;color:#fde68a;min-width:72px;text-align:center;letter-spacing:.04em}
     .anim-cut .battle-actor{animation:cutMove .7s ease-in-out 1}
     .anim-cut .battle-target{animation:cutHit .7s ease-in-out 1}
     .anim-smash .battle-actor{animation:smashMove .7s ease-in-out 1}
@@ -77,8 +84,6 @@
     @keyframes smashHit{0%{transform:scale(1) rotate(0);opacity:1}45%{transform:scale(.75) rotate(-10deg);opacity:.5}70%{transform:scale(.8) translateY(6px);opacity:.6}100%{transform:scale(1) rotate(0);opacity:1}}
     @keyframes coverMove{0%{transform:translate(-20px,-10px) scale(.9)}50%{transform:translate(16px,2px) scale(1.15)}100%{transform:translate(0,0) scale(1)}}
     @keyframes coverHit{0%{transform:scale(1);opacity:1}50%{transform:scale(.7);opacity:.35}100%{transform:scale(1);opacity:1}}
-
-    /* compact mobile: fit in one screen */
     @media (max-width: 700px){
       .game-section{padding:76px 0 8px !important;align-items:flex-start;}
       .game-body{padding:12px}
@@ -88,7 +93,7 @@
       .pick-emoji{font-size:2.4rem;min-height:38px;margin-bottom:4px}
       .pick-name{font-size:.82rem}
       .vs{font-size:1.1rem}
-      .status-line{font-size:.8rem;margin-bottom:8px;min-height:18px}
+      .status-line{font-size:.78rem;margin-bottom:8px;min-height:18px}
       .choices{gap:8px;margin-bottom:8px}
       .choice-btn{padding:10px 6px;border-radius:12px}
       .choice-btn .em{font-size:1.55rem;margin-bottom:2px}
@@ -108,12 +113,6 @@
       .actions{margin-top:8px;gap:8px}
       .actions .btn{padding:.6rem .8rem;font-size:.74rem}
       .back-link{margin-bottom:4px}
-    }
-    @media (max-width: 420px){
-      .arena{grid-template-columns:1fr 36px 1fr}
-      .pick-box{min-height:100px}
-      .pick-emoji{font-size:2.4rem}
-      .choice-btn .em{font-size:1.55rem}
     }
   </style>
 </head>
