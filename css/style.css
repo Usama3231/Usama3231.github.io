@@ -911,3 +911,41 @@ a.c-value:hover { color: #c4b5fd; }
 .hero-title .name:not(.hi-line){font-size:clamp(2.6rem,6vw,4.8rem);margin:2px 0 0;}
 .hero-title .role{margin-top:16px;display:inline-block;padding:8px 14px;border:1px solid rgba(124,58,237,0.35);border-radius:999px;background:rgba(124,58,237,0.08);-webkit-text-fill-color:unset;color:#d7cbff;letter-spacing:.12em;}
 @media (max-width: 760px){.pubg-loader{width:180px;height:180px}.pubg-runner{width:52px;height:52px;margin:-26px 0 0 -26px}.pubg-runner svg{width:52px;height:52px}@keyframes runAround{from{transform:rotate(0deg) translateX(62px) rotate(90deg);}to{transform:rotate(360deg) translateX(62px) rotate(450deg);}}}
+
+/* Mobile polish */
+@media (max-width: 760px) {
+  .section { padding: 58px 0; }
+  .page-hero { padding: 118px 0 34px; }
+  .hero { padding-top: 96px; padding-bottom: 18px; }
+  .hero-grid { gap: 18px; }
+  .hero-visual { min-height: 320px; }
+  .portrait-wrap { width: min(300px, 78vw); }
+  .bg-line.ring-1 { width: 300px; height: 300px; top: 90px; right: -40px; }
+  .bg-line.ring-2 { width: 180px; height: 180px; top: 150px; right: 6%; }
+  .bg-orb.orb-a { width: 240px; height: 240px; right: -60px; }
+  .bg-orb.orb-b { width: 180px; height: 180px; }
+  .constellation { width: 180px; height: 130px; opacity: .22; }
+  .geo { opacity: .5; }
+  .hero-title .name:not(.hi-line) { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.02; }
+  .hero-title .role { font-size: 0.44em; letter-spacing: .08em; padding: 7px 12px; }
+  .hero-desc { font-size: .96rem; margin-bottom: 22px; }
+  .credential-link { padding: 12px 14px; gap: 12px; }
+  .credential-icon { width: 42px; height: 42px; flex-basis: 42px; }
+  .cta-banner { padding: 28px 22px; }
+  .contact-form { padding: 22px; }
+  .contact-card { padding: 16px; }
+  .hero-title { margin-bottom: 16px; }
+}
+@media (max-width: 420px) {
+  .container { width: min(100% - 32px, var(--max)); }
+  .brand span:last-child { font-size: 1.2rem; }
+  .brand-mark { width: 36px; height: 36px; }
+  .portrait-wrap { width: min(270px, 82vw); }
+  .hero-visual { min-height: 280px; }
+  .hero-title .hi-line { font-size: 0.58em; }
+  .hero-title .name:not(.hi-line) { font-size: 2.2rem; }
+  .section-title { font-size: 1.75rem; }
+  .project-body, .cert-card, .about-bio, .skill-category { padding: 20px; }
+  .pubg-loader { width: 170px; height: 170px; }
+  .loader-text { font-size: 1.3rem; }
+}
