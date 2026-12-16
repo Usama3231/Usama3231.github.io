@@ -32,6 +32,15 @@
     .hint{font-size:1.05rem;font-weight:600;line-height:1.5}
     .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#a8b3cf;font-size:.9rem}
     .stats strong{color:#99f6e4}
+    .win-card{margin-top:18px;padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(20,184,166,.14),rgba(124,58,237,.12));border:1px solid rgba(94,234,212,.35);text-align:center}
+    .win-emoji{font-size:3rem;line-height:1;margin-bottom:10px}
+    .win-title{font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:6px}
+    .win-sub{color:#cfe7e5;margin-bottom:16px;font-size:.95rem}
+    .win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+    .win-stat{padding:12px 8px;border-radius:12px;background:rgba(7,14,28,.45);border:1px solid rgba(94,234,212,.18)}
+    .win-stat .label{display:block;font-size:.72rem;color:#9fb8bf;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+    .win-stat .value{display:block;font-size:1.05rem;font-weight:800;color:#f5f7ff}
+    @media (max-width:640px){.win-grid{grid-template-columns:1fr;}.win-card{padding:18px}}
     .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .key{appearance:none;border:1px solid rgba(45,212,191,.28);background:rgba(20,35,50,.72);color:#f0fffd;padding:16px 10px;border-radius:12px;font:inherit;font-size:1.2rem;font-weight:700;cursor:pointer;transition:all .18s ease;min-height:56px}
     .key:hover{transform:translateY(-2px);background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.55)}
@@ -120,7 +129,7 @@
                 <div class="result-box" id="resultBox" aria-live="polite"><div class="hint" style="color:#99f6e4;">Start guessing...</div></div>
                 <div class="stats">
                   <span>Attempts: <strong id="attempts">0</strong></span>
-                  <span>Best score: <strong id="best">-</strong></span>
+                  <span>Best score (saved): <strong id="best">-</strong></span>
                 </div>
                 <div class="game-actions">
                   <button class="btn btn-outline" id="newBtn" type="button">New Game</button>
@@ -153,8 +162,30 @@
   <script src="../../js/main.js"></script>
   <script>
     let secret, attempts, best=null;
+    const bestKey='usama_number_guess_best';
     const input=document.getElementById('guess'), box=document.getElementById('resultBox'), attemptsEl=document.getElementById('attempts'), bestEl=document.getElementById('best');
+    const savedBest = parseInt(localStorage.getItem(bestKey), 10);
+    if(!isNaN(savedBest) && savedBest > 0){ best = savedBest; bestEl.textContent = String(best); }
     function setMsg(text, color){ box.innerHTML='<div class="hint" style="color:'+color+';">'+text+'</div>'; }
+    function getRating(a){
+      if(a<=3) return {emoji:'🏆', rating:'Legendary', note:'Amazing! You found it super fast.'};
+      if(a<=6) return {emoji:'🔥', rating:'Excellent', note:'Great job! That was a sharp guess.'};
+      if(a<=10) return {emoji:'👍', rating:'Good', note:'Nice work! You got it.'};
+      if(a<=15) return {emoji:'🙂', rating:'Fair', note:'Not bad. You can do even better!'};
+      return {emoji:'😅', rating:'Keep Practicing', note:'You made it! Try again for a better score.'};
+    }
+    function showWinCard(number, a){
+      const r = getRating(a);
+      box.innerHTML = '<div class="win-card">'
+        + '<div class="win-emoji">'+r.emoji+'</div>'
+        + '<div class="win-title">'+r.rating+'</div>'
+        + '<div class="win-sub">'+r.note+'</div>'
+        + '<div class="win-grid">'
+        +   '<div class="win-stat"><span class="label">Secret Number</span><span class="value">'+number+'</span></div>'
+        +   '<div class="win-stat"><span class="label">Attempts</span><span class="value">'+a+'</span></div>'
+        +   '<div class="win-stat"><span class="label">Rating</span><span class="value">'+r.emoji+' '+r.rating+'</span></div>'
+        + '</div></div>';
+    }
     function newGame(){ secret=Math.floor(Math.random()*100)+1; attempts=0; attemptsEl.textContent='0'; input.value=''; setMsg('New game started. Guess a number from 1 to 100.','#99f6e4'); }
     function addDigit(d){ if(input.value.length >= 3) return; if(input.value === '0') input.value = d; else input.value += d; }
     function backspace(){ input.value = input.value.slice(0,-1); }
@@ -163,8 +194,8 @@
       if(isNaN(v)||v<1||v>100){ setMsg('Enter a valid number between 1 and 100.','#ffb3c7'); return; }
       attempts++; attemptsEl.textContent=String(attempts);
       if(v===secret){
-        if(best===null||attempts<best){ best=attempts; bestEl.textContent=String(best); }
-        setMsg('Correct! '+v+' is the number. You won in '+attempts+' attempt'+(attempts===1?'':'s')+'.','#86efac');
+        if(best===null||attempts<best){ best=attempts; bestEl.textContent=String(best); try{ localStorage.setItem(bestKey, String(best)); }catch(e){} }
+        showWinCard(v, attempts);
       } else if(v<secret){
         setMsg('Too low. Try a higher number.','#fcd34d');
       } else {
