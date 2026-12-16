@@ -12,10 +12,23 @@
   <link rel="stylesheet" href="../../css/style.css">
   <style>
     .tool-wrap{max-width:760px;margin:0 auto}.tool-card{padding:32px}
+    .tool-card label{display:block;font-size:.84rem;font-weight:500;color:#dbe3f7;margin-bottom:8px}
+    .tool-card input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(124,58,237,.35);background:rgba(11,16,38,.55);color:var(--text);font:inherit;font-size:16px;outline:none;transition:border-color 220ms ease, box-shadow 220ms ease}
+    .tool-card input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+    .tool-card input::placeholder{color:#7f8ba8}
     .game-row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.game-row .field{flex:1;min-width:180px}
     .result-box{margin-top:22px;padding:20px;border-radius:12px;background:rgba(11,16,38,.55);border:1px solid rgba(124,58,237,.25);min-height:72px}
-    .hint{font-size:1.1rem;font-weight:600}.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#a8b3cf;font-size:.9rem}
+    .hint{font-size:1.1rem;font-weight:600;line-height:1.5}.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;color:#a8b3cf;font-size:.9rem}
     .stats strong{color:#e9ddff}
+    @media (max-width: 640px){
+      .tool-card{padding:22px 18px}
+      .game-row{flex-direction:column;align-items:stretch}
+      .game-row .field{min-width:0;width:100%}
+      .game-row .btn{width:100%;justify-content:center}
+      .hint{font-size:1rem}
+      .result-box{padding:16px}
+      .stats{gap:10px 16px}
+    }
   </style>
 </head>
 <body>
