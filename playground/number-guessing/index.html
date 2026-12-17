@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,90 +7,58 @@
   <title>Number Guessing Game | Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/style.css">
-    <style>
-    html,body.game-page{height:100%;overflow:hidden;}
-    .page-main{height:100vh;overflow:hidden;display:flex;flex-direction:column;}
-    .game-section{flex:1;display:flex;align-items:center;padding:84px 0 16px !important;overflow:hidden;}
-    .game-section .container{width:min(100% - 24px, 900px);}
-    .site-footer{display:none !important;}
-    body.game-page{background:
-      radial-gradient(ellipse at top, rgba(34,197,94,0.12), transparent 45%),
-      radial-gradient(ellipse at bottom right, rgba(45,212,191,0.16), transparent 40%),
-      linear-gradient(160deg,#06131a 0%, #0b1f2a 45%, #082b2a 100%);}
-    body.game-page .bg-grid{
-      background-image: linear-gradient(rgba(45,212,191,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(45,212,191,0.10) 1px, transparent 1px);
-      background-size: 34px 34px;
-    }
-    .game-page .bg-orb.orb-a{background:radial-gradient(circle at 30% 30%, rgba(45,212,191,0.35), transparent 68%);}
-    .game-page .bg-orb.orb-b{background:radial-gradient(circle at 30% 30%, rgba(34,197,94,0.22), transparent 70%);}
-    .tool-wrap{max-width:860px;margin:0 auto}
-    .tool-card{padding:0;overflow:hidden;border-color:rgba(45,212,191,0.35);box-shadow:0 0 0 1px rgba(45,212,191,0.18), 0 0 40px rgba(45,212,191,0.08), 0 18px 40px rgba(0,0,0,0.32);background:rgba(8,24,34,0.72);}
-    .game-hero{display:none !important;}
-    .game-body{padding:16px}
-    .back-link{margin-bottom:8px;font-size:.82rem;padding:4px 0;color:#5eead4}
-    .back-link:hover{color:#ccfbf1}
-    .game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:start}
-    .panel-label{display:block;font-size:.8rem;font-weight:700;color:#99f6e4;margin-bottom:8px;letter-spacing:.08em;text-transform:uppercase}
-    .guess-display{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(45,212,191,.4);background:rgba(2,18,20,.82);color:#ecfeff;font:inherit;font-size:1.8rem;font-weight:800;letter-spacing:.08em;text-align:center;outline:none;min-height:56px;box-shadow:inset 0 0 0 1px rgba(45,212,191,.08), 0 0 18px rgba(45,212,191,.06)}
-    .guess-display::placeholder{color:#5f8f90;font-size:.95rem;letter-spacing:normal;font-weight:500}
-    .result-box{margin-top:14px;padding:16px;border-radius:12px;background:rgba(2,20,22,.62);border:1px solid rgba(45,212,191,.22);min-height:72px}
-    .hint{font-size:1rem;font-weight:700;line-height:1.5}
-    .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:#9cc7c7;font-size:.88rem}
-    .stats strong{color:#5eead4}
+  <style>
+    .tool-wrap{max-width:980px;margin:0 auto}
+    .tool-card{border:1px solid var(--line);background:var(--bg-elev);padding:28px}
+    .back-link{display:inline-flex;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:24px}
+    .back-link:hover{color:var(--text)}
+    .game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:start}
+    .field-label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .guess-display{width:100%;padding:14px 16px;border:1px solid var(--line-light);background:#1a1a18;color:var(--text);font:inherit;font-size:1.8rem;font-weight:500;text-align:center;outline:none;min-height:58px}
+    .guess-display::placeholder{color:#6f6d67;font-size:.95rem;font-weight:400}
+    .result-box{margin-top:18px;padding:18px;border:1px solid var(--line);background:#1a1a18;min-height:84px}
+    .hint{font-size:1rem;line-height:1.6}
+    .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.9rem}
+    .stats strong{color:var(--text)}
     .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .key{appearance:none;border:1px solid rgba(45,212,191,.28);background:linear-gradient(180deg,rgba(17,45,52,.95),rgba(10,30,36,.95));color:#e6fffb;padding:12px 8px;border-radius:10px;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .18s ease;min-height:48px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-    .key:hover{transform:translateY(-2px);background:rgba(45,212,191,.16);border-color:rgba(94,234,212,.65);box-shadow:0 0 16px rgba(45,212,191,.15)}
-    .key:active{transform:translateY(0)}
-    .key.action{font-size:.88rem;letter-spacing:.02em}
-    .key.enter{background:linear-gradient(135deg,#14b8a6,#22c55e);border-color:transparent;color:#04201d;box-shadow:0 8px 24px rgba(20,184,166,.25)}
-    .key.back{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.32);color:#fecdd3}
-    .key.wide{grid-column:span 2}
-    .game-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-    .btn-game{background:linear-gradient(135deg,#14b8a6,#22c55e);color:#04201d;box-shadow:0 8px 24px rgba(20,184,166,.22)}
-    .btn-game:hover{box-shadow:0 0 0 1px rgba(153,246,228,.35), 0 10px 32px rgba(20,184,166,.3)}
-    .win-card{margin-top:14px;padding:20px;border-radius:14px;background:linear-gradient(180deg,rgba(20,184,166,.14),rgba(34,197,94,.10));border:1px solid rgba(94,234,212,.35);text-align:center}
-    .win-emoji{font-size:2.8rem;line-height:1;margin-bottom:10px}
-    .win-title{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px}
-    .win-sub{color:#cfe7e5;margin-bottom:14px;font-size:.92rem}
-    .win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-    .win-stat{padding:10px 8px;border-radius:10px;background:rgba(2,18,20,.5);border:1px solid rgba(94,234,212,.18)}
-    .win-stat .label{display:block;font-size:.7rem;color:#9fb8bf;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-    .win-stat .value{display:block;font-size:1rem;font-weight:800;color:#f5f7ff}
+    .key{appearance:none;border:1px solid var(--line-light);background:transparent;color:var(--text);padding:14px 8px;font:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:all .2s ease;min-height:48px}
+    .key:hover{border-color:var(--text);background:rgba(255,255,255,.03)}
+    .key.action{font-size:.82rem;color:var(--muted)}
+    .key.enter{background:var(--accent);border-color:var(--accent);color:#171714;font-weight:600}
+    .key.enter:hover{background:var(--accent-hover)}
+    .key.back{color:#e8a0a0}
+    .game-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .win-card{padding:8px 0}
+    .win-emoji{font-size:2rem;line-height:1;margin-bottom:10px}
+    .win-title{font-family:var(--serif);font-size:1.8rem;color:var(--text);margin-bottom:6px}
+    .win-sub{color:var(--muted);margin-bottom:16px;font-size:.92rem}
+    .win-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .win-stat{padding:12px 10px;border:1px solid var(--line);background:#161614}
+    .win-stat .label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+    .win-stat .value{display:block;font-size:1rem;font-weight:600;color:var(--text)}
     @media (max-width: 820px){.game-layout{grid-template-columns:1fr}.keypad{max-width:420px}}
-    @media (max-width: 700px){
-      .game-section{padding:76px 0 8px !important;align-items:flex-start;}
-      .game-body{padding:12px}
-      .back-link{margin-bottom:4px}
-      .guess-display,.display-input{font-size:1.35rem;min-height:48px;padding:10px}
-      .key{min-height:44px;padding:10px 6px;font-size:1rem}
-      .result-box{padding:10px;min-height:56px}
-      .hint{font-size:.9rem}
-      .stats{margin-top:10px;gap:10px;font-size:.82rem}
-      .win-grid{grid-template-columns:1fr;}
-      .win-card{padding:16px}
-    }
+    @media (max-width: 700px){.tool-card{padding:20px}.win-grid{grid-template-columns:1fr}}
   </style>
 </head>
-<body class="game-page">
-  <!-- Loading overlay -->
-  <div id="site-loader" aria-hidden="true">
+<body>
+    <div id="site-loader" aria-hidden="true">
     <div class="loader-card">
       <div class="pubg-loader" aria-hidden="true">
         <div class="pubg-ring outer"></div>
         <div class="pubg-ring inner"></div>
         <div class="pubg-runner">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="10" r="5" fill="#f5f7ff"/>
-            <path d="M28 16 L36 18 L40 28 L34 30 L30 24 Z" fill="#c4b5fd"/>
-            <path d="M30 24 L26 36 L18 44" stroke="#f5f7ff" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M30 24 L36 34 L44 40" stroke="#f5f7ff" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M28 18 L20 28 L14 26" stroke="#ff9bb8" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 20 L42 16 L48 18" stroke="#ff9bb8" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 44 L14 48" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
-            <path d="M44 40 L48 46" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="30" cy="10" r="5" fill="#f5f5f5"/>
+            <path d="M28 16 L36 18 L40 28 L34 30 L30 24 Z" fill="#d4d4d4"/>
+            <path d="M30 24 L26 36 L18 44" stroke="#f5f5f5" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M30 24 L36 34 L44 40" stroke="#f5f5f5" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M28 18 L20 28 L14 26" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
+            <path d="M34 20 L42 16 L48 18" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 44 L14 48" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 40 L48 46" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="pubg-marker m1"></div>
@@ -102,53 +70,62 @@
       <div class="loader-sub" id="loaderSub">Getting the portfolio ready</div>
     </div>
   </div>
-  <div class="bg-decor" aria-hidden="true"><div class="bg-grid"></div><div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div></div>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="../../index.html"><span class="brand-mark">MU</span><span>Usama<span>.</span></span></a>
+      <a class="brand" href="../../index.html" aria-label="Muhammad Usama home"><span class="brand-mark">MU</span><span>Muhammad Usama</span></a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       <nav><ul class="nav-links" id="navLinks">
-        <li><a href="../../index.html">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../skills.html">Skills</a></li>
-        <li><a href="../../projects.html">Projects</a></li><li><a href="../../certificates.html">Certificates</a></li>
-        <li><a href="../index.html" class="active">Playground</a></li><li><a href="../../contact.html">Contact</a></li>
+        <li><a data-nav href="../../index.html">Home</a></li>
+        <li><a data-nav href="../../about.html">About</a></li>
+        <li><a data-nav href="../../skills.html">Skills</a></li>
+        <li><a data-nav href="../../projects.html">Projects</a></li>
+        <li><a data-nav href="../../certificates.html">Certificates</a></li>
+        <li><a data-nav href="../index.html">Playground</a></li>
+        <li><a data-nav href="../../contact.html">Contact</a></li>
       </ul></nav>
     </div>
   </header>
   <main class="page-main">
-    <section class="section game-section">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../../index.html">Home</a><span class="sep">/</span><a href="../index.html">Playground</a><span class="sep">/</span><span>Number Guessing</span></div>
+        <p class="eyebrow">Playground / Game</p>
+        <h1 class="section-title">Number <em>Guessing.</em></h1>
+        <p class="section-lead">Guess the secret number between 1 and 100. Your best score is saved on this device.</p>
+      </div>
+    </section>
+    <section class="section">
       <div class="container tool-wrap">
-        <div class="tool-card glass reveal">
-          <div class="game-body">
-            <a class="back-link" href="../index.html">&#8592; Back to Playground</a>
-            <div class="game-layout">
-              <div>
-                <label class="panel-label" for="guess">Your guess (1-100)</label>
-                <input type="text" id="guess" class="guess-display" inputmode="none" readonly placeholder="Tap numbers" aria-label="Your guess">
-                <div class="result-box" id="resultBox" aria-live="polite"><div class="hint" style="color:#99f6e4;">Start guessing...</div></div>
-                <div class="stats">
-                  <span>Attempts: <strong id="attempts">0</strong></span>
-                  <span>Best score (saved): <strong id="best">-</strong></span>
-                </div>
-                <div class="game-actions">
-                  <button class="btn btn-outline" id="newBtn" type="button">New Game</button>
-                </div>
+        <div class="tool-card reveal">
+          <a class="back-link" href="../index.html">&#8592; Back to Playground</a>
+          <div class="game-layout">
+            <div>
+              <label class="field-label" for="guess">Your guess (1-100)</label>
+              <input type="text" id="guess" class="guess-display" inputmode="none" readonly placeholder="Tap numbers" aria-label="Your guess">
+              <div class="result-box" id="resultBox" aria-live="polite"><div class="hint" style="color:var(--muted);">Start guessing...</div></div>
+              <div class="stats">
+                <span>Attempts: <strong id="attempts">0</strong></span>
+                <span>Best score (saved): <strong id="best">-</strong></span>
               </div>
-              <div>
-                <div class="panel-label">Game Keypad</div>
-                <div class="keypad" aria-label="On-screen keypad">
-                  <button class="key" data-key="1" type="button">1</button>
-                  <button class="key" data-key="2" type="button">2</button>
-                  <button class="key" data-key="3" type="button">3</button>
-                  <button class="key" data-key="4" type="button">4</button>
-                  <button class="key" data-key="5" type="button">5</button>
-                  <button class="key" data-key="6" type="button">6</button>
-                  <button class="key" data-key="7" type="button">7</button>
-                  <button class="key" data-key="8" type="button">8</button>
-                  <button class="key" data-key="9" type="button">9</button>
-                  <button class="key action back" data-action="back" type="button">Del</button>
-                  <button class="key" data-key="0" type="button">0</button>
-                  <button class="key action enter" data-action="enter" type="button">Guess</button>
-                </div>
+              <div class="game-actions">
+                <button class="btn btn-outline" id="newBtn" type="button">New Game</button>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">Game Keypad</div>
+              <div class="keypad" aria-label="On-screen keypad">
+                <button class="key" data-key="1" type="button">1</button>
+                <button class="key" data-key="2" type="button">2</button>
+                <button class="key" data-key="3" type="button">3</button>
+                <button class="key" data-key="4" type="button">4</button>
+                <button class="key" data-key="5" type="button">5</button>
+                <button class="key" data-key="6" type="button">6</button>
+                <button class="key" data-key="7" type="button">7</button>
+                <button class="key" data-key="8" type="button">8</button>
+                <button class="key" data-key="9" type="button">9</button>
+                <button class="key action back" data-action="back" type="button">Del</button>
+                <button class="key" data-key="0" type="button">0</button>
+                <button class="key action enter" data-action="enter" type="button">Guess</button>
               </div>
             </div>
           </div>
@@ -156,6 +133,14 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Muhammad Usama</p>
+        <p class="muted"><a href="../index.html" class="text-link">Back to Playground</a></p>
+      </div>
+    </div>
+  </footer>
   <script src="../../js/main.js"></script>
   <script>
     let secret, attempts, best=null;
@@ -165,11 +150,11 @@
     if(!isNaN(savedBest) && savedBest > 0){ best = savedBest; bestEl.textContent = String(best); }
     function setMsg(text, color){ box.innerHTML='<div class="hint" style="color:'+color+';">'+text+'</div>'; }
     function getRating(a){
-      if(a<=3) return {emoji:'🏆', rating:'Legendary', note:'Amazing! You found it super fast.'};
-      if(a<=6) return {emoji:'🔥', rating:'Excellent', note:'Great job! That was a sharp guess.'};
-      if(a<=10) return {emoji:'👍', rating:'Good', note:'Nice work! You got it.'};
-      if(a<=15) return {emoji:'🙂', rating:'Fair', note:'Not bad. You can do even better!'};
-      return {emoji:'😅', rating:'Keep Practicing', note:'You made it! Try again for a better score.'};
+      if(a<=3) return {emoji:'&#9733;', rating:'Legendary', note:'Amazing! You found it super fast.'};
+      if(a<=6) return {emoji:'&#9670;', rating:'Excellent', note:'Great job! That was a sharp guess.'};
+      if(a<=10) return {emoji:'&#9679;', rating:'Good', note:'Nice work! You got it.'};
+      if(a<=15) return {emoji:'&#9650;', rating:'Fair', note:'Not bad. You can do even better!'};
+      return {emoji:'&#9675;', rating:'Keep Practicing', note:'You made it! Try again for a better score.'};
     }
     function showWinCard(number, a){
       const r = getRating(a);
@@ -183,20 +168,20 @@
         +   '<div class="win-stat"><span class="label">Rating</span><span class="value">'+r.emoji+' '+r.rating+'</span></div>'
         + '</div></div>';
     }
-    function newGame(){ secret=Math.floor(Math.random()*100)+1; attempts=0; attemptsEl.textContent='0'; input.value=''; setMsg('New game started. Guess a number from 1 to 100.','#99f6e4'); }
+    function newGame(){ secret=Math.floor(Math.random()*100)+1; attempts=0; attemptsEl.textContent='0'; input.value=''; setMsg('New game started. Guess a number from 1 to 100.','var(--muted)'); }
     function addDigit(d){ if(input.value.length >= 3) return; if(input.value === '0') input.value = d; else input.value += d; }
     function backspace(){ input.value = input.value.slice(0,-1); }
     function guess(){
       const v=parseInt(input.value,10);
-      if(isNaN(v)||v<1||v>100){ setMsg('Enter a valid number between 1 and 100.','#ffb3c7'); return; }
+      if(isNaN(v)||v<1||v>100){ setMsg('Enter a valid number between 1 and 100.','#e8a0a0'); return; }
       attempts++; attemptsEl.textContent=String(attempts);
       if(v===secret){
         if(best===null||attempts<best){ best=attempts; bestEl.textContent=String(best); try{ localStorage.setItem(bestKey, String(best)); }catch(e){} }
         showWinCard(v, attempts);
       } else if(v<secret){
-        setMsg('Too low. Try a higher number.','#fcd34d');
+        setMsg('Too low. Try a higher number.','#e6c97a');
       } else {
-        setMsg('Too high. Try a lower number.','#fcd34d');
+        setMsg('Too high. Try a lower number.','#e6c97a');
       }
       input.value='';
     }
@@ -215,3 +200,4 @@
   </script>
 </body>
 </html>
+
